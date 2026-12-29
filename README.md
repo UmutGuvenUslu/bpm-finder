@@ -1,30 +1,30 @@
-# 🎵 BPM Finder
+# BPM Finder
 
-Bir ses dosyasının temposunu (BPM) bilgisayarınızda, dosyayı hiçbir sunucuya göndermeden hesaplayan Electron + React masaüstü uygulaması.
+A desktop app that finds the tempo (BPM) of an audio file on your own computer, without uploading it anywhere. Built with Electron and React.
 
-![Electron](https://img.shields.io/badge/Electron-42-47848F?logo=electron&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+<img src="images/app.png" width="640" alt="BPM Finder showing a result of 124 BPM" />
 
-## Özellikler
+<sub>The interface is in Turkish.</sub>
 
-- Sürükle-bırak veya dosya seçerek analiz
-- `.mp3`, `.wav`, `.flac`, `.ogg` ve `.m4a` dosyalarını kabul eder
-- Analiz tamamen yerelde, [essentia.js](https://mtg.github.io/essentia.js/) (WebAssembly) ile yapılır
-- Aynı anda tek dosya işlenir
+## Features
 
-## Nasıl çalışır?
+- Drag and drop a file, or pick one
+- Accepts `.mp3`, `.wav`, `.flac`, `.ogg` and `.m4a`
+- Analysis runs entirely on the device with [essentia.js](https://mtg.github.io/essentia.js/) (WebAssembly)
+- Processes one file at a time
 
-1. Dosya 44,1 kHz'e çözülür ve ilk kanalı alınır.
-2. Parçanın %30, %50 ve %70 noktaları etrafından 15'er saniyelik kesitler seçilir.
-3. Her kesit iki algoritmayla ölçülür: `PercivalBpmEstimator` ve `RhythmExtractor2013`.
-4. Sonuçlar 60–175 BPM aralığına taşınır (yarım/çift tempo düzeltmesi) ve medyanı gösterilir.
+## How it works
 
-> 15 saniye ve altındaki dosyalardan kesit alınamadığı için sonuç üretilemez.
+1. The file is decoded at 44.1 kHz and its first channel is used.
+2. Three 15-second segments are taken from around 30%, 50% and 70% of the track.
+3. Each segment is measured with two algorithms: `PercivalBpmEstimator` and `RhythmExtractor2013`.
+4. The results are moved into the 60–175 BPM range to correct half and double tempo readings, and the median is shown.
 
-## Kurulum
+> Files of 15 seconds or less are too short to take a segment from, so they give no result.
 
-Node.js ve npm gerekir.
+## Getting started
+
+You need Node.js and npm.
 
 ```bash
 git clone https://github.com/UmutGuvenUslu/bpm-finder.git
@@ -33,17 +33,17 @@ npm install
 npm run electron:dev
 ```
 
-Windows için taşınabilir sürüm oluşturmak isterseniz önce `package.json` içindeki `build.directories.output` yolunu kendi bilgisayarınıza göre değiştirin, ardından:
+To build a portable Windows version, first change `build.directories.output` in `package.json` to a path on your computer, then run:
 
 ```bash
 npm run electron:build
 ```
 
-## Proje yapısı
+## Project structure
 
 ```text
-main.js          Electron penceresi
-src/App.jsx      Arayüz ve BPM analizi
-src/index.css    Stiller
-vite.config.js   Vite ayarları
+main.js          Electron window
+src/App.jsx      Interface and BPM analysis
+src/index.css    Styles
+vite.config.js   Vite settings
 ```
