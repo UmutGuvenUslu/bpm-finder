@@ -47,3 +47,9 @@ src/App.jsx      Interface and BPM analysis
 src/index.css    Styles
 vite.config.js   Vite settings
 ```
+
+## License
+
+The source code is available under the [MIT License](LICENSE).
+
+The app uses [essentia.js](https://github.com/MTG/essentia.js), which is licensed under AGPL-3.0. If you distribute a build that includes it, you also need to comply with that license.
